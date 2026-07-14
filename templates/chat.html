@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Study Buddy</title>
+
+    <style>
+        body{
+            font-family:Arial,sans-serif;
+            background:#f4f6f9;
+            margin:0;
+        }
+
+        .container{
+            width:700px;
+            margin:30px auto;
+            background:white;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.2);
+            padding:20px;
+        }
+        .chat-box{
+        height:450px;
+        overflow-y:auto;
+        background:#f8f9fa;
+        padding:15px;
+        border-radius:10px;
+        margin-top:20px;
+        border:1px solid #ddd;
+        }
+        h1{
+            text-align:center;
+            color:#2c3e50;
+        }
+
+        .user{
+            background:#d1ecf1;
+            padding:12px;
+            border-radius:10px;
+            margin-top:15px;
+        }
+
+        .ai{
+            background:#d4edda;
+            padding:12px;
+            border-radius:10px;
+            margin-top:15px;
+        }
+
+        input{
+            width:80%;
+            padding:10px;
+            border:1px solid #ccc;
+            border-radius:5px;
+        }
+
+        button{
+            padding:10px 20px;
+            background:#28a745;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#218838;
+        }
+        .sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    width:220px;
+    height:100%;
+    background:#2c3e50;
+    padding-top:20px;
+}
+
+.sidebar h2{
+    color:white;
+    text-align:center;
+}
+
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:15px 20px;
+}
+
+.sidebar a:hover{
+    background:#34495e;
+}
+
+.main{
+    margin-left:240px;
+}
+
+.chat-box{
+    max-height:450px;
+    overflow-y:auto;
+}
+.theme-btn{
+    position:fixed;
+    top:15px;
+    right:20px;
+    padding:10px 20px;
+    border:none;
+    border-radius:8px;
+    background:#007bff;
+    color:white;
+    cursor:pointer;
+    z-index:1000;
+}
+
+.theme-btn:hover{
+    background:#0056b3;
+}
+
+.dark{
+    background:#1e1e1e;
+    color:white;
+}
+
+.dark .container{
+    background:#2b2b2b;
+}
+
+.dark input{
+    background:#333;
+    color:white;
+    border:1px solid gray;
+}
+
+.dark .user{
+    background:#3b4d57;
+}
+
+.dark .ai{
+    background:#35523a;
+}
+#micBtn{
+    background:#007bff;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+#micBtn:hover{
+    background:#0056b3;
+}
+.speakBtn{
+    margin-top:10px;
+    background:#007bff;
+    color:white;
+    border:none;
+    padding:8px 15px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.speakBtn:hover{
+    background:#0056b3;
+}
+select{
+    width:100%;
+    padding:10px;
+    margin-bottom:10px;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+.answer-text{
+    white-space: pre-wrap;
+    font-family: Arial, sans-serif;
+    line-height: 1.8;
+}
+    </style>
+</head>
+
+<body>
+<button id="themeBtn" class="theme-btn">
+🌙 Dark Mode
+</button>
+<div class="sidebar">
+
+<h2>🤖 Study Buddy</h2>
+
+<a href="/dashboard">🏠 Dashboard</a>
+
+<a href="/chat">💬 Chat</a>
+
+<a href="/clear_chat">🗑️ Clear Chat</a>
+
+<a href="/logout">🚪 Logout</a>
+
+</div>
+
+<div class="main">
+
+<div class="container">
+
+<h1>🤖 AI Study Buddy</h1>
+
+<form method="POST" id="chatForm" enctype="multipart/form-data"></form>
+<select name="subject" id="subject">
+    <option value="General">🌍 General</option>
+    <option value="Python">🐍 Python</option>
+    <option value="Java">☕ Java</option>
+    <option value="HTML">🌐 HTML</option>
+    <option value="DBMS">🗄️ DBMS</option>
+    <option value="C Programming">💻 C Programming</option>
+</select>
+<label><b>📄 Upload PDF</b></label><br>
+
+<input
+type="file"
+name="pdf"
+accept=".pdf">
+
+<br><br>
+<input
+type="text"
+id="question"
+name="question"
+placeholder="Ask your question..."
+required>
+<button type="button" id="micBtn">🎤</button>
+<button type="submit">Send</button>
+
+</form>
+<div id="typing" style="display:none; margin-top:15px; color:gray;">
+    🤖 AI is typing...
+</div>
+<a href="/clear_chat">
+    <button type="button" style="background:red;">
+        🗑️ Clear Chat
+    </button>
+</a>
+
+<div class="chat-box">
+
+{% for chat in history %}
+
+<div class="user">
+    <b>😊 You</b><br><br>
+    {{ chat.question }}
+</div>
+
+<div class="ai">
+    <b>🤖 Study Buddy</b><br><br>
+
+    <<pre class="answer-text">{{ chat.answer }}</pre>>
+
+    <br><br>
+
+    <button class="speakBtn">🔊 Speak</button>
+
+</div>
+
+{% endfor %}
+
+</div>
+</div>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>
