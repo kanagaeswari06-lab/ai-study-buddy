@@ -8,7 +8,7 @@ app = Flask(__name__)
 
 client = OpenAI(
     base_url="https://openrouter.ai/api/v1",
-    api_key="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"
+    api_key=os.environ.get("OPENROUTER_API_KEY")
 )
 
 app.secret_key = "kanaga123"
