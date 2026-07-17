@@ -1,12 +1,14 @@
+import os
+from openai import OpenAI
 import sqlite3
 import markdown
 from flask import Flask, render_template, request, jsonify, redirect, session
-from openai import OpenAI
+
 app = Flask(__name__)
 
 client = OpenAI(
     base_url="https://openrouter.ai/api/v1",
-    OPENROUTER_API_KEY = "YOUR_API_KEY"
+    api_key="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"
 )
 
 app.secret_key = "kanaga123"
@@ -117,7 +119,7 @@ def chat():
 
         try:
             response = client.chat.completions.create(
-                model="openrouter/free",
+                model="google/gemini-2.5-flash",
                 messages=[
     {
         "role": "system",
@@ -135,7 +137,8 @@ def chat():
         "role": "user",
         "content": user_message
     }
-]
+],
+    max_tokens=500
 
             )
 
@@ -150,6 +153,7 @@ def chat():
             session["chat_history"] = history
 
         except Exception as e:
+            print("ERROR:", e)   
             history = session["chat_history"]
             history.append({
                 "question": user_message,

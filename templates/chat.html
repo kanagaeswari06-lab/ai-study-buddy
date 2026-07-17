@@ -202,7 +202,7 @@ select{
 
 <h1>🤖 AI Study Buddy</h1>
 
-<form method="POST" id="chatForm" enctype="multipart/form-data"></form>
+<form method="POST" id="chatForm" enctype="multipart/form-data">
 <select name="subject" id="subject">
     <option value="General">🌍 General</option>
     <option value="Python">🐍 Python</option>
@@ -250,7 +250,7 @@ required>
 <div class="ai">
     <b>🤖 Study Buddy</b><br><br>
 
-    <<pre class="answer-text">{{ chat.answer }}</pre>>
+    <<pre class="answer-text">{{ chat.answer|safe }}</pre>>
 
     <br><br>
 
